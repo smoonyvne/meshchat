@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/aws-sdk@2.1691.0/dist/aws-sdk.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Chat App - Мессенджер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="messenger-container">
+  <!-- Левая колонка -->
+  <div class="friends-sidebar">
+    <div class="sidebar-header">
+      <div class="user-info-sidebar" id="myProfileBtn" style="cursor: pointer;">
+        <div class="avatar-small" id="sidebarAvatar"></div>
+        <div>
+          <div class="user-name-sidebar" id="sidebarUserName"></div>
+          <div style="font-size: 12px; opacity: 0.8;">Онлайн</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">🚪</button>
+    </div>
+
+    <div class="search-section">
+      <input type="text" class="search-input" id="globalSearchInput" placeholder="🔍 Поиск по логину или номеру" onkeyup="globalSearch()">
+    </div>
+
+    <div id="searchResults" class="search-results" style="display: none;"></div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('friends')">Друзья</div>
+      <div class="tab" onclick="switchTab('requests')">Заявки <span id="requestsBadge" style="display: none;" class="badge">0</span></div>
+      <div class="tab" onclick="switchTab('groups')">Группы</div>
+    </div>
+
+    <div class="contacts-list" id="contactsList">
+      <div class="empty-state">Загрузка...</div>
+    </div>
+  </div>
+  
+  <!-- Правая колонка -->
+  <div class="chat-area" id="chatArea">
+    <div class="no-chat">
+      <p>💬 Выберите друга или группу для начала чата</p>
+      <p style="font-size: 12px; margin-top: 10px;">Только друзья могут писать друг другу</p>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно профиля -->
+<div id="profileModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeProfileModal()">&times;</span>
+    <div id="profileContent"></div>
+  </div>
+</div>
+
+<!-- Модальное окно создания группы -->
+<div id="createGroupModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeCreateGroupModal()">&times;</span>
+    <h3>Создать группу</h3>
+    <input type="text" id="groupName" placeholder="Название группы" style="width:100%; margin-bottom:10px;">
+    <textarea id="groupDescription" placeholder="Описание" rows="3" style="width:100%; margin-bottom:10px;"></textarea>
+    <button id="createGroupBtn" onclick="createGroup()">Создать</button>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>.
+<script type="module" src="friends.js"></script>
+</body>
+</html>
